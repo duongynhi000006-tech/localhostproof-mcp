@@ -1,0 +1,96 @@
+{
+  "synthetic_calibration_fixture": true,
+  "sha256_official_vectors": [
+    {
+      "input": "",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input": "abc",
+      "expected": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    }
+  ],
+  "compliant": {
+    "synthetic_calibration_fixture": true,
+    "app_name": "local-notes-sovereign",
+    "outbound_endpoints": [
+      "https://lan-sync.home.arpa/sync"
+    ],
+    "telemetry_opt_in_default": false,
+    "requires_cloud_account": false,
+    "offline_capable": true,
+    "identity_providers": [
+      "local-passphrase"
+    ],
+    "ui_asset_urls": [
+      "/assets/app.css",
+      "/assets/inter-local.woff2"
+    ],
+    "data_export_formats": [
+      "json",
+      "markdown",
+      "sqlite"
+    ],
+    "offline_export_supported": true,
+    "update_policy": {
+      "remote_kill_switch": false,
+      "silent_auto_update": false,
+      "signature_verified": true,
+      "update_url": "https://releases.local-notes.example/v1.0.0/checksums.sig"
+    },
+    "build_provenance": {
+      "source_available": true,
+      "canonical_artifacts": [
+        "localhost-notes-v1.0.0-linux-x86_64.tar.gz",
+        "localhost-notes-v1.0.0-sbom.json"
+      ],
+      "expected_merkle_root": "29e80597460759423815c1b01a7b394dc6ebfa458d3ec6bac92fbd70d31bcd7f",
+      "inclusion_check": {
+        "leaf": "localhost-notes-v1.0.0-linux-x86_64.tar.gz",
+        "proof": [
+          {
+            "side": "right",
+            "hash": "c49cfe6c8fecebe681a3f00fe3fa969f716f8a6fa1e0b8abd93ba6ce43f8cdd7"
+          }
+        ]
+      }
+    }
+  },
+  "broken": {
+    "synthetic_calibration_fixture": true,
+    "app_name": "cloud-locked-notes",
+    "outbound_endpoints": [
+      "https://www.google-analytics.com/g/collect",
+      "https://api.segment.io/v1/t"
+    ],
+    "telemetry_opt_in_default": true,
+    "requires_cloud_account": true,
+    "offline_capable": false,
+    "identity_providers": [
+      "https://accounts.google.com",
+      "https://auth0.com"
+    ],
+    "ui_asset_urls": [
+      "https://fonts.googleapis.com/css2?family=Inter",
+      "https://cdn.jsdelivr.net/npm/app.min.js"
+    ],
+    "data_export_formats": [
+      "proprietary-blob"
+    ],
+    "offline_export_supported": false,
+    "update_policy": {
+      "remote_kill_switch": true,
+      "silent_auto_update": true,
+      "signature_verified": false,
+      "update_url": "http://updates.cloud-locked.example/latest.bin"
+    },
+    "build_provenance": {
+      "source_available": false,
+      "canonical_artifacts": [
+        "localhost-notes-v1.0.0-linux-x86_64.tar.gz",
+        "localhost-notes-v1.0.0-sbom.json"
+      ],
+      "expected_merkle_root": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+}

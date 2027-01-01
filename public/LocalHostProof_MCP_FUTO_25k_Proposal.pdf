@@ -1,0 +1,110 @@
+%PDF-1.4
+%LocalHostProof-MCP-Pure-ASCII
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 6511 >>
+stream
+0.04 0.11 0.15 rg
+0 696 612 96 re f
+0.11 0.75 0.68 rg
+0 692 612 4 re f
+1 1 1 rg
+BT /F2 17 Tf 44 756 Td (LocalHostProof-MCP v1.0.0) Tj ET
+0.42 0.93 0.86 rg
+BT /F2 9.1 Tf 44 739 Td (Offline-First Local Sovereignty, Vault KDF/HKDF/AEAD & Self-Hosted Isolation Verifier) Tj ET
+0.88 0.94 0.96 rg
+BT /F1 8.1 Tf 44 722 Td (FUTO Grants Proposal  |  $5,000 USD 2-Month Microgrant Pilot Option  |  $25,000 USD / 6-Month Full Roadmap) Tj ET
+BT /F1 7.9 Tf 44 708 Td (Applicant: Nguyen Quang Huy \(Remote, Vietnam, Solo\)  |  MIT License  |  github.com/duongynhi000006-tech/localhostproof-mcp) Tj ET
+0.92 0.97 0.98 rg
+44 658 524 24 re f
+0.10 0.56 0.53 RG 0.6 w
+44 658 524 24 re S
+0.05 0.22 0.24 rg
+BT /F2 7.7 Tf 52 667 Td (Offline CLI-First \(0 Cloud\)  |  Optional Stateless Demo: https://localhostproof-mcp.pages.dev  |  34 Rules  |  0 Deps) Tj ET
+0.05 0.42 0.40 rg
+BT /F2 9.9 Tf 44 640 Td (1. Problem & FUTO Alignment: Catching Silent Cloud Creep Before Release) Tj ET
+0.55 0.82 0.80 RG 0.6 w
+44 636 m 568 636 l S
+0.11 0.15 0.18 rg
+BT /F1 8.3 Tf 44 624.5 Td (Applicant: Nguyen Quang Huy \(independent systems engineer, Vietnam; contact: duongynhi000005@gmail.com;) Tj ET
+BT /F1 8.3 Tf 44 613.9 Td ($0 prior grant funding, 0% equity\). Self-hosted and local-first apps routinely ship silent regressions:) Tj ET
+BT /F1 8.3 Tf 44 603.3 Td (a dependency pulls Google Fonts or Sentry, a Docker Compose file binds PostgreSQL to 0.0.0.0:5432, or a) Tj ET
+BT /F1 8.3 Tf 44 592.6999999999999 Td (local vault drops PBKDF2 below OWASP floors.) Tj ET
+BT /F1 8.3 Tf 44 579.6999999999999 Td (LocalHostProof-MCP is an offline-first CLI and CI gate \(MIT, zero runtime dependencies\) that verifies) Tj ET
+BT /F1 8.3 Tf 44 569.0999999999999 Td (local sovereignty, vault key derivation, and container isolation locally on developer laptops and) Tj ET
+BT /F1 8.3 Tf 44 558.4999999999999 Td (airgapped runners. The stateless web endpoint is strictly an optional zero-state inspection demo with) Tj ET
+BT /F1 8.3 Tf 44 547.8999999999999 Td (zero scripts and zero telemetry.) Tj ET
+0.05 0.42 0.40 rg
+BT /F2 9.9 Tf 44 530.3999999999999 Td (2. Working v1.0.0 Codebase \(34 Deterministic Rules, Dual-Runtime JS + Python\)) Tj ET
+0.55 0.82 0.80 RG 0.6 w
+44 526.3999999999999 m 568 526.3999999999999 l S
+0.11 0.15 0.18 rg
+BT /F1 8.3 Tf 44 514.8999999999999 Td (Already implemented and tested offline across 34 rules with bit-exact parity between pure JS ESM and) Tj ET
+BT /F1 8.3 Tf 44 504.29999999999984 Td (pure Python 3.10+ stdlib on official RFC known-answer vectors plus explicitly labeled) Tj ET
+BT /F1 8.3 Tf 44 493.6999999999998 Td (synthetic_calibration_fixture: true bundles:) Tj ET
+BT /F1 8.1 Tf 50 480.6999999999998 Td (- SOV-01..06 \(Local Sovereignty\): Blocks 3rd-party telemetry/ad beacons \(GA, Segment, Mixpanel,) Tj ET
+BT /F1 8.1 Tf 50 470.49999999999983 Td (  Sentry, Hotjar\), proprietary cloud login gates, external CDNs/fonts, remote kill-switches; enforces) Tj ET
+BT /F1 8.1 Tf 50 460.29999999999984 Td (  open offline export & 0x00/0x01 Merkle custody.) Tj ET
+BT /F1 8.1 Tf 50 448.6999999999999 Td (- VLT-01..06 \(Local Vault KDF/HKDF/AEAD\): Enforces OWASP PBKDF2-HMAC-SHA256 \(>=600k\) or Argon2id \(>=64) Tj ET
+BT /F1 8.1 Tf 50 438.4999999999999 Td (  MiB, t>=3\), >=16B unique salts & >=12B/24B AEAD nonces, authenticated ciphers, RFC 5869 HKDF-SHA256) Tj ET
+BT /F1 8.1 Tf 50 428.2999999999999 Td (  KATs, E2EE sync privacy, and 0600 keyfiles.) Tj ET
+BT /F1 8.1 Tf 50 416.69999999999993 Td (- HST-01..06 \(Self-Host Isolation\): Verifies non-root read-only containers \(cap_drop: ALL\), strict RFC) Tj ET
+BT /F1 8.1 Tf 50 406.49999999999994 Td (  1918/4193/4291/loopback DB binds \(172.16/12 & fc00::/7 boundary checks, blocking 0.0.0.0 WAN) Tj ET
+BT /F1 8.1 Tf 50 396.29999999999995 Td (  exposure\), TLS >=1.2 + HSTS + CSP, and RFC 7636 PKCE S256.) Tj ET
+BT /F1 8.1 Tf 50 384.7 Td (- LHP-01..16 \(Polyglot Static Scanner + SARIF 2.1.0\): Comment-stripped Docker/YAML/JS/TS/Python) Tj ET
+BT /F1 8.1 Tf 50 374.5 Td (  auditor \(0 FP on comments/docstrings\) with OASIS SARIF 2.1.0 export, fail-closed SHA-256 companion) Tj ET
+BT /F1 8.1 Tf 50 364.3 Td (  pinning, and 5 local/MCP tools.) Tj ET
+0.05 0.42 0.40 rg
+BT /F2 9.9 Tf 44 348.20000000000005 Td (3. Funding Options: $5,000 Microgrant Fast-Track OR $25,000 6-Month Roadmap) Tj ET
+0.55 0.82 0.80 RG 0.6 w
+44 344.20000000000005 m 568 344.20000000000005 l S
+0.11 0.15 0.18 rg
+BT /F1 8.3 Tf 44 332.70000000000005 Td (To fit FUTO's published Microgrant \($1,000-$5,000\) and Grants tiers cleanly, I propose starting) Tj ET
+BT /F1 8.3 Tf 44 322.1 Td (immediately with a self-contained $5,000 USD 2-Month Microgrant Pilot, or funding the full $25,000 USD) Tj ET
+BT /F1 8.3 Tf 44 311.5 Td (6-Month roadmap \($0 upfront, MIT\):) Tj ET
+BT /F1 8.1 Tf 50 298.5 Td (- Microgrant Pilot Option \($5,000 USD, Months 1-2\): Audit 25 popular self-hosted apps \(Immich,) Tj ET
+BT /F1 8.1 Tf 50 288.3 Td (  Vaultwarden, Nextcloud, Paperless-ngx, Syncthing, Grayjay/FUTO-adjacent stacks\), add) Tj ET
+BT /F1 8.1 Tf 50 278.1 Td (  Compose/Helm/Caddy/Nginx AST parsers, and open upstream PRs.) Tj ET
+BT /F1 8.1 Tf 50 266.50000000000006 Td (- M1 Full Track \(Months 1-2, $9,000\): Full Pilot scope plus offline network-egress PCAP/eBPF packet) Tj ET
+BT /F1 8.1 Tf 50 256.30000000000007 Td (  verifier catching hidden runtime DNS/HTTPS phone-home calls during integration tests, and reusable) Tj ET
+BT /F1 8.1 Tf 50 246.10000000000008 Td (  GitHub/Forgejo Actions SARIF CI gates.) Tj ET
+BT /F1 8.1 Tf 50 234.50000000000009 Td (- M2 Full Track \(Months 3-4, $8,000\): Hardened local-first reference starter kits \(Docker Compose +) Tj ET
+BT /F1 8.1 Tf 50 224.3000000000001 Td (  Caddy + SQLite/Argon2id/XChaCha20 vault\), pre-commit hooks, and automated CVE/config regression) Tj ET
+BT /F1 8.1 Tf 50 214.1000000000001 Td (  benchmarks across 50 open-source repos.) Tj ET
+BT /F1 8.1 Tf 50 202.5000000000001 Td (- M3 Full Track \(Months 5-6, $8,000\): Standalone single-binary offline CLI release) Tj ET
+BT /F1 8.1 Tf 50 192.30000000000013 Td (  \(Linux/macOS/Windows\), zero-telemetry npm/PyPI packages, self-hoster verification badge spec, and) Tj ET
+BT /F1 8.1 Tf 50 182.10000000000014 Td (  public maintainer security guide. Long-term ops cost: $0/month.) Tj ET
+0.55 0.82 0.80 RG 0.6 w
+44 48 m 568 48 l S
+0.28 0.36 0.38 rg
+BT /F1 7.7 Tf 44 34 Td (LocalHostProof-MCP v1.0.0  |  Nguyen Quang Huy \(duongynhi000005@gmail.com\)  |  https://localhostproof-mcp.pages.dev  |  Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000040 00000 n 
+0000000089 00000 n 
+0000000146 00000 n 
+0000000282 00000 n 
+0000000379 00000 n 
+0000000481 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+7043
+%%EOF

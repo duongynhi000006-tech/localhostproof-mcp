@@ -1,0 +1,237 @@
+{
+  "synthetic_calibration_fixture": true,
+  "pkce_rfc7636_vector": {
+    "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+    "expected_code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+  },
+  "cidr_boundary_vectors": [
+    {
+      "address": "127.0.0.1",
+      "scope": "LOOPBACK",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "127.255.255.254",
+      "scope": "LOOPBACK",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "::1",
+      "scope": "LOOPBACK",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "[::1]",
+      "scope": "LOOPBACK",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "10.0.0.1",
+      "scope": "RFC1918_10",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "172.16.0.1",
+      "scope": "RFC1918_172",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "172.31.255.254",
+      "scope": "RFC1918_172",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "172.15.255.254",
+      "scope": "PUBLIC_IPV4",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "172.32.0.1",
+      "scope": "PUBLIC_IPV4",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "192.168.1.50",
+      "scope": "RFC1918_192",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "100.64.0.1",
+      "scope": "RFC6598_WG_MESH",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "100.127.255.254",
+      "scope": "RFC6598_WG_MESH",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "100.63.255.254",
+      "scope": "PUBLIC_IPV4",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "100.128.0.1",
+      "scope": "PUBLIC_IPV4",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "fc00::1",
+      "scope": "RFC4193_IPV6_ULA",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "[fd12:3456:789a::1]",
+      "scope": "RFC4193_IPV6_ULA",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "fbff::1",
+      "scope": "PUBLIC_IPV6",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "fe00::1",
+      "scope": "PUBLIC_IPV6",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "fca::1",
+      "scope": "PUBLIC_IPV6",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "fe80::1",
+      "scope": "RFC4291_IPV6_LINK_LOCAL",
+      "is_private_or_loopback": true
+    },
+    {
+      "address": "0.0.0.0",
+      "scope": "PUBLIC_WILDCARD",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "::",
+      "scope": "PUBLIC_WILDCARD",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "::ffff:0.0.0.0",
+      "scope": "PUBLIC_WILDCARD",
+      "is_private_or_loopback": false
+    },
+    {
+      "address": "::ffff:127.0.0.1",
+      "scope": "LOOPBACK",
+      "is_private_or_loopback": true
+    }
+  ],
+  "compliant": {
+    "synthetic_calibration_fixture": true,
+    "stack_name": "hardened-home-server",
+    "container": {
+      "run_as_uid": 10001,
+      "privileged": false,
+      "network_mode": "bridge",
+      "docker_sock_mounted": false,
+      "read_only_rootfs": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "no_new_privileges": true
+    },
+    "service_bindings": [
+      {
+        "service": "postgres",
+        "port": 5432,
+        "bind_address": "127.0.0.1",
+        "internal_only": true
+      },
+      {
+        "service": "redis-cache",
+        "port": 6379,
+        "bind_address": "172.16.0.10",
+        "internal_only": true
+      },
+      {
+        "service": "wg-admin",
+        "port": 9090,
+        "bind_address": "fd12:3456:789a::1",
+        "internal_only": true
+      },
+      {
+        "service": "https-gateway",
+        "port": 443,
+        "bind_address": "0.0.0.0",
+        "internal_only": false
+      }
+    ],
+    "reverse_proxy": {
+      "tls_min_version": "1.3",
+      "hsts_enabled": true,
+      "cert_verify_enabled": true,
+      "csp_header": "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'"
+    },
+    "auth": {
+      "oauth_flow": "authorization_code_pkce",
+      "pkce_method": "S256",
+      "pkce_sample": {
+        "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+        "expected_code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+      }
+    },
+    "resources_and_backup": {
+      "mem_limit_mb": 512,
+      "pids_limit": 128,
+      "encrypted_offline_backup": true,
+      "backup_checksum_verified": true
+    }
+  },
+  "broken": {
+    "synthetic_calibration_fixture": true,
+    "stack_name": "exposed-home-server",
+    "container": {
+      "run_as_uid": 0,
+      "privileged": true,
+      "network_mode": "host",
+      "docker_sock_mounted": true,
+      "read_only_rootfs": false,
+      "cap_drop": [],
+      "no_new_privileges": false
+    },
+    "service_bindings": [
+      {
+        "service": "postgres",
+        "port": 5432,
+        "bind_address": "0.0.0.0",
+        "internal_only": true
+      },
+      {
+        "service": "redis",
+        "port": 6379,
+        "bind_address": "172.32.0.5",
+        "internal_only": true
+      }
+    ],
+    "reverse_proxy": {
+      "tls_min_version": "1.0",
+      "hsts_enabled": false,
+      "cert_verify_enabled": false,
+      "csp_header": "default-src * 'unsafe-inline'"
+    },
+    "auth": {
+      "oauth_flow": "implicit",
+      "pkce_method": "plain",
+      "pkce_sample": {
+        "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+        "expected_code_challenge": "WRONG_CHALLENGE"
+      }
+    },
+    "resources_and_backup": {
+      "mem_limit_mb": 0,
+      "pids_limit": 0,
+      "encrypted_offline_backup": false,
+      "backup_checksum_verified": false
+    }
+  }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalHostProof-MCP v1.0.0 - Offline Local-First Sovereignty &amp; Self-Hosted Security Verifier</title>
+  <style>
+    :root {
+      --bg: #0b141a;
+      --panel: #112029;
+      --border: #1e3b4a;
+      --text: #e6f1f5;
+      --muted: #9eb7c4;
+      --accent: #2dd4bf;
+      --accent-soft: #134e4a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #071921 0%, #0f2c38 100%);
+      border-bottom: 3px solid var(--accent);
+      padding: 2.2rem 1.25rem;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { margin: 0 0 0.4rem; font-size: 1.9rem; letter-spacing: -0.02em; }
+    .sub { color: var(--accent); font-weight: 600; margin: 0 0 0.8rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    main { padding: 1.75rem 1.25rem 3rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0 0; }
+    .pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: #ccfbf1;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.4rem 0; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+    .card h2 { margin: 0 0 0.45rem; font-size: 1.05rem; color: var(--accent); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    section { margin-top: 2rem; }
+    h3 { font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); background: #0e1c24; }
+    code { background: #091217; border: 1px solid var(--border); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.88em; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .cta {
+      display: inline-block;
+      margin-top: 0.9rem;
+      margin-right: 0.75rem;
+      padding: 0.55rem 0.95rem;
+      background: var(--accent);
+      color: #062126;
+      font-weight: 700;
+      border-radius: 6px;
+    }
+    .cta.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>LocalHostProof-MCP v1.0.0</h1>
+      <p class="sub">Offline-First Local Sovereignty, Vault KDF/HKDF/AEAD &amp; Self-Hosted Isolation Verifier</p>
+      <p class="meta">MIT License | Zero Runtime Dependencies | Zero Telemetry | Dual-Runtime Bit-Exact JS ESM + Python 3.10+ Stdlib</p>
+      <div class="pill-row">
+        <span class="pill">34 Rules (6 SOV + 6 VLT + 6 HST + 16 LHP)</span>
+        <span class="pill">5/5 MCP Tools + OASIS SARIF 2.1.0</span>
+        <span class="pill">100% Offline CLI-First</span>
+        <span class="pill">FUTO Grants ($5,000 Pilot / $25,000 6m)</span>
+      </div>
+      <div>
+        <a class="cta" href="/LocalHostProof_MCP_FUTO_25k_Proposal.pdf">Read 1-Page FUTO Proposal PDF</a>
+        <a class="cta secondary" href="/.well-known/mcp/server-card.json">MCP Server Card</a>
+        <a class="cta secondary" href="/health">Health JSON</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h3>Built Offline-First for Local Control (Zero Cloud Required)</h3>
+      <p>
+        LocalHostProof-MCP runs primarily as a zero-dependency local CLI and CI gate on developer laptops,
+        home servers, and airgapped runners. This static page and stateless <code>/mcp</code> endpoint are
+        strictly optional zero-state inspection demos with zero scripts, zero cookies, zero external fonts,
+        and zero telemetry.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h2>SOV-01..06 (6 Rules)</h2>
+          <p>Blocks third-party analytics/ad beacons, proprietary cloud login gates, external CDN leaks, remote kill-switches, and verifies offline open-format export + 0x00/0x01 Merkle build custody.</p>
+        </div>
+        <div class="card">
+          <h2>VLT-01..06 (6 Rules)</h2>
+          <p>Enforces OWASP PBKDF2-HMAC-SHA256 (&gt;=600k) and Argon2id (&gt;=64 MiB), &gt;=16B salt &amp; AEAD nonce discipline, RFC 5869 HKDF-SHA256 domain separation, E2EE metadata privacy, and 0600 keyfile permissions.</p>
+        </div>
+        <div class="card">
+          <h2>HST-01..06 (6 Rules)</h2>
+          <p>Verifies non-root read-only containers, strict RFC 1918/4193/loopback internal DB binds (blocking 0.0.0.0 WAN exposure), TLS &gt;=1.2 + HSTS + CSP, RFC 7636 PKCE S256, and verified offline backups.</p>
+        </div>
+        <div class="card">
+          <h2>LHP-01..16 (16 Rules)</h2>
+          <p>Comment-stripped polyglot static scanner (Docker Compose, Dockerfile, JS/TS, Python, YAML) catching trackers, :latest tags, weak PBKDF2, disabled TLS verify, root users, and emitting OASIS SARIF 2.1.0.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>5 Stateless MCP Tools (POST /mcp, 64 KiB Body Cap)</h3>
+      <table>
+        <thead>
+          <tr><th>Tool Name</th><th>Scope</th><th>Output</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>verify_local_sovereignty</code></td><td>SOV-01..06 (Zero-telemetry, offline export, Merkle proof)</td><td>Score 0-100, verdict, evidence</td></tr>
+          <tr><td><code>verify_vault_kdf_aead</code></td><td>VLT-01..06 (OWASP KDF, AEAD, RFC 5869 HKDF KAT)</td><td>Score 0-100, derived OKM, evidence</td></tr>
+          <tr><td><code>verify_selfhost_isolation</code></td><td>HST-01..06 (RFC 1918/4193 CIDR, TLS, RFC 7636 PKCE S256)</td><td>Score 0-100, classified binds</td></tr>
+          <tr><td><code>audit_selfhost_config_source</code></td><td>LHP-01..16 (Comment-stripped polyglot static scan)</td><td>JSON findings or OASIS SARIF 2.1.0</td></tr>
+          <tr><td><code>list_localhostproof_rules</code></td><td>Complete 34-rule catalog &amp; RFC verification constants</td><td>Machine-readable rule schema</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>Honest Calibration &amp; Open Source</h3>
+      <p>
+        Bundled scenario fixtures are explicitly marked <code>synthetic_calibration_fixture: true</code> alongside
+        official NIST FIPS 180-4 SHA-256, RFC 5869 HKDF-SHA256, PBKDF2-HMAC-SHA256, and RFC 7636 Appendix B PKCE
+        S256 known-answer test vectors. Source code is MIT-licensed with zero runtime dependencies.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    LocalHostProof-MCP v1.0.0 | Author: Nguyen Quang Huy (duongynhi000005@gmail.com) | MIT License | Zero Scripts, Zero External Requests
+  </footer>
+</body>
+</html>

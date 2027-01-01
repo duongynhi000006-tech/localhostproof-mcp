@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "grant_program": "FUTO Grants Program",
+  "program_url": "https://futo.tech/grants",
+  "intake_channel": "direct_email",
+  "recipient_email": "grantapps@futo.org",
+  "applicant_name": "Nguyen Quang Huy",
+  "applicant_email": "duongynhi000005@gmail.com",
+  "applicant_location": "Vietnam (Remote, Solo Open-Source Engineer)",
+  "project_name": "LocalHostProof-MCP v1.0.0",
+  "license": "MIT",
+  "repository_url": "https://github.com/duongynhi000006-tech/localhostproof-mcp",
+  "optional_live_demo_url": "https://localhostproof-mcp.pages.dev",
+  "proposal_pdf_url": "https://localhostproof-mcp.pages.dev/LocalHostProof_MCP_FUTO_25k_Proposal.pdf",
+  "funding_ask_usd": 25000,
+  "duration_months": 6,
+  "microgrant_pilot_option_usd": 5000,
+  "microgrant_pilot_duration_months": 2,
+  "milestones_full_track": [
+    {
+      "id": "M1",
+      "months": "1-2",
+      "amount_usd": 9000,
+      "deliverables": "Structured Docker Compose/Helm/Caddy/Nginx AST parsers, offline audit of 25 self-hosted open-source apps + upstream hardening PRs, offline runtime PCAP/DNS egress verifier, and reusable GitHub/Forgejo Actions SARIF 2.1.0 CI workflow."
+    },
+    {
+      "id": "M2",
+      "months": "3-4",
+      "amount_usd": 8000,
+      "deliverables": "Expanded 50-repo self-hosted security benchmark, hardened local-first reference starter kits (Compose + Caddy + SQLite/Argon2id/XChaCha20 vault + verified offline backups), and git pre-commit hooks blocking telemetry/CDN/0.0.0.0 regressions."
+    },
+    {
+      "id": "M3",
+      "months": "5-6",
+      "amount_usd": 8000,
+      "deliverables": "Reproducible single-binary offline CLI builds (Linux/macOS/Windows), zero-telemetry npm/PyPI packages, self-hoster verification badge specification, and public maintainer guide ($0/month long-term ops)."
+    }
+  ],
+  "prior_grant_funding_usd": 0,
+  "equity_offered_pct": 0,
+  "email_subject": "FUTO Grants Application: LocalHostProof-MCP ($5,000 Microgrant Pilot or $25,000 6m Roadmap) - Offline Self-Hosted Sovereignty & Vault Security Verifier (MIT)",
+  "email_body_plain_text": "Hello FUTO Grants team,\n\nI am applying for a FUTO Microgrant ($5,000 USD, 2-month Phase-1 pilot) - or, if aligned with your broader Grants roadmap, a $25,000 USD 6-month grant ($9k / $8k / $8k) - to expand LocalHostProof-MCP, an MIT-licensed, zero-dependency, offline-first CLI and CI gate that verifies local-first user sovereignty, local encrypted vault KDF/AEAD hygiene, and self-hosted container/network isolation.\n\nWhy this matters for self-hosters and local-first builders:\nSelf-hosted projects routinely ship accidental regressions that undermine user control: a frontend dependency quietly loads fonts.googleapis.com or Sentry, a Docker Compose file binds PostgreSQL (5432) or Redis (6379) to 0.0.0.0 instead of loopback/RFC 1918, or a local vault drops PBKDF2 below OWASP's 600,000 floor. LocalHostProof-MCP runs 100% locally and offline in developer laptops and CI pipelines (zero cloud, zero telemetry) to block these regressions before release.\n\nWorking v1.0.0 codebase already live (MIT, 0 runtime deps):\n- GitHub Repo: https://github.com/duongynhi000006-tech/localhostproof-mcp\n- 1-Page Proposal PDF: https://localhostproof-mcp.pages.dev/LocalHostProof_MCP_FUTO_25k_Proposal.pdf\n- Optional Stateless Zero-JS Demo: https://localhostproof-mcp.pages.dev (/health, /mcp, /.well-known/mcp/server-card.json)\n\nWhat v1.0.0 already verifies (34 deterministic rules, bit-exact JS ESM + Python 3.10+ stdlib parity):\n1. SOV-01..06 (Local Sovereignty): Rejects 3rd-party telemetry/ad beacons, proprietary cloud login gates, external CDNs/web-fonts, and remote kill-switches; enforces open offline export and 0x00/0x01 Merkle build custody.\n2. VLT-01..06 (Local Vault KDF/HKDF/AEAD): Enforces OWASP PBKDF2-HMAC-SHA256 (>=600k) and Argon2id (>=64 MiB, t>=3), >=16B salts & unique AEAD nonces, AEAD-only ciphers, RFC 5869 HKDF-SHA256 KATs, E2EE sync metadata privacy, and 0600 keyfile permissions.\n3. HST-01..06 (Self-Hosted Isolation): Verifies non-root read-only containers (cap_drop: ALL), strict RFC 1918 / RFC 4193 ULA / loopback DB bind classification (exact 172.16/12 & fc00::/7 boundaries, blocking 0.0.0.0 WAN exposure), TLS >=1.2 + HSTS + CSP, and RFC 7636 PKCE S256.\n4. LHP-01..16 (Polyglot Static Scanner): Comment-stripped Docker/YAML/JS/TS/Python auditor (0 FP on comments) emitting OASIS SARIF 2.1.0.\n(All bundled scenario fixtures are explicitly labeled synthetic_calibration_fixture: true alongside official RFC 5869, PBKDF2, and RFC 7636 known-answer test vectors.)\n\nFunding options:\n- Option A ($5,000 USD Microgrant Pilot, Months 1-2): Add structured Docker Compose/Helm/Caddy/Nginx parsers, audit 25 widely used self-hosted OSS projects, open upstream hardening PRs, and ship GitHub/Forgejo Actions SARIF CI workflows.\n- Option B ($25,000 USD 6-Month Full Track): M1 ($9k) Pilot + offline PCAP/DNS runtime phone-home verifier; M2 ($8k) 50-repo benchmark + hardened local-first starter kits + git pre-commit hooks; M3 ($8k) reproducible single-binary CLI builds + zero-telemetry npm/PyPI packages ($0/mo long-term ops).\n\nApplicant: Nguyen Quang Huy (solo independent systems engineer, remote from Vietnam, $0 prior grant funding, 0% equity).\nThank you for your time and for supporting user-controlled open-source software.\n\nBest regards,\nNguyen Quang Huy\nduongynhi000005@gmail.com\nhttps://github.com/duongynhi000006-tech/localhostproof-mcp",
+  "attachments": [
+    "public/LocalHostProof_MCP_FUTO_25k_Proposal.pdf"
+  ],
+  "submission_status": "READY_FOR_PC_DEPLOY_AND_DIRECT_EMAIL_SEND"
+}

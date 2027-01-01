@@ -1,0 +1,126 @@
+{
+  "synthetic_calibration_fixture": true,
+  "hkdf_rfc5869_vectors": [
+    {
+      "name": "RFC5869_TC1",
+      "ikm_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "salt_hex": "000102030405060708090a0b0c",
+      "info_hex": "f0f1f2f3f4f5f6f7f8f9",
+      "length_bytes": 42,
+      "expected_prk_hex": "077709362c2e32df0ddc3f0dc47bba6390b6c73bb50f9c3122ec844ad7c2b3e5",
+      "expected_okm_hex": "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865"
+    },
+    {
+      "name": "RFC5869_TC3_ZERO_SALT_INFO",
+      "ikm_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "salt_hex": "",
+      "info_hex": "",
+      "length_bytes": 42,
+      "expected_prk_hex": "19ef24a32c717b167f33a91d6f648bdf96596776afdb6377ac434c1c293ccb04",
+      "expected_okm_hex": "8da4e775a563c18f715f802a063c5a31b8a11f5c5ee1879ec3454e5f3c738d2d9d201395faa4b61a96c8"
+    }
+  ],
+  "pbkdf2_official_vectors": [
+    {
+      "name": "PBKDF2_SHA256_C1",
+      "password": "password",
+      "salt": "salt",
+      "iterations": 1,
+      "dk_len": 32,
+      "expected_hex": "120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b"
+    },
+    {
+      "name": "PBKDF2_SHA256_C2",
+      "password": "password",
+      "salt": "salt",
+      "iterations": 2,
+      "dk_len": 32,
+      "expected_hex": "ae4d0c95af6b46d32d0adff928f06dd02a303f8ef3c251dfd6e2d85a95474c43"
+    },
+    {
+      "name": "PBKDF2_SHA256_C4096",
+      "password": "password",
+      "salt": "salt",
+      "iterations": 4096,
+      "dk_len": 32,
+      "expected_hex": "c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a"
+    }
+  ],
+  "compliant": {
+    "synthetic_calibration_fixture": true,
+    "vault_name": "sovereign-local-vault",
+    "kdf": {
+      "algorithm": "argon2id",
+      "memory_kib": 65536,
+      "iterations": 3,
+      "salt_bytes": 32,
+      "unique_per_vault_salt": true
+    },
+    "cipher": {
+      "algorithm": "xchacha20-poly1305",
+      "authenticated": true,
+      "nonce_bytes": 24,
+      "unique_per_record_nonce": true
+    },
+    "hkdf": {
+      "uses_hkdf_sha256": true,
+      "domain_info_label": "localhostproof-vault-v1-record-key",
+      "kat_check": {
+        "name": "RFC5869_TC1",
+        "ikm_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+        "salt_hex": "000102030405060708090a0b0c",
+        "info_hex": "f0f1f2f3f4f5f6f7f8f9",
+        "length_bytes": 42,
+        "expected_prk_hex": "077709362c2e32df0ddc3f0dc47bba6390b6c73bb50f9c3122ec844ad7c2b3e5",
+        "expected_okm_hex": "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865"
+      }
+    },
+    "sync": {
+      "filenames_encrypted": true,
+      "search_index_local_only": true,
+      "server_receives_master_key": false
+    },
+    "recovery": {
+      "entropy_bits": 256,
+      "posix_file_mode": "0600"
+    }
+  },
+  "broken": {
+    "synthetic_calibration_fixture": true,
+    "vault_name": "weak-cloud-vault",
+    "kdf": {
+      "algorithm": "pbkdf2-hmac-sha256",
+      "iterations": 10000,
+      "salt_bytes": 8,
+      "unique_per_vault_salt": false
+    },
+    "cipher": {
+      "algorithm": "aes-256-ecb",
+      "authenticated": false,
+      "nonce_bytes": 8,
+      "unique_per_record_nonce": false
+    },
+    "hkdf": {
+      "uses_hkdf_sha256": false,
+      "domain_info_label": "",
+      "kat_check": {
+        "name": "RFC5869_TC1",
+        "ikm_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+        "salt_hex": "000102030405060708090a0b0c",
+        "info_hex": "f0f1f2f3f4f5f6f7f8f9",
+        "length_bytes": 42,
+        "expected_prk_hex": "077709362c2e32df0ddc3f0dc47bba6390b6c73bb50f9c3122ec844ad7c2b3e5",
+        "expected_okm_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "sync": {
+      "filenames_encrypted": false,
+      "search_index_local_only": false,
+      "server_receives_master_key": true
+    },
+    "recovery": {
+      "entropy_bits": 64,
+      "posix_file_mode": "0644"
+    }
+  }
+}
